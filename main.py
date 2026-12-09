@@ -1,9 +1,9 @@
 import os
 import json
 import requests
-import subproccess
+import subprocess
 
 # Define all the stuff
-const ClientID = os.getenv("CLIENT_ID")
-const ClientSecret = os.getenv("CLIENT_SECRET")
-RefreshToken = os.getenv("REFRESH_TOKEN")
+CLIENT_ID = os.getenv("CLIENT_ID")
+CLIENT_SECRET = os.getenv("CLIENT_SECRET")
+refresh_token = os.getenv("REFRESH_TOKEN")
