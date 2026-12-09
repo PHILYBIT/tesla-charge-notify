@@ -4,6 +4,6 @@ import requests
 import subproccess
 
 # Define all the stuff
-ClientID = os.getenv("CLIENT_ID")
-ClientSecret = os.getenv("CLIENT_SECRET")
+const ClientID = os.getenv("CLIENT_ID")
+const ClientSecret = os.getenv("CLIENT_SECRET")
 RefreshToken = os.getenv("REFRESH_TOKEN")
