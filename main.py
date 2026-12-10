@@ -23,7 +23,7 @@ refresh_token = response.json()["refresh_token"]
 access_token = response.json()["access_token"]
 
 # update github with the new refresh token
-subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN", "--body", refresh_token], check=True)
+subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN", "--body"], input=refresh_token, check=True)
 
 # check if car is charging
 headers = {
@@ -46,7 +46,7 @@ if  check_charging.json()["response"]["charge_state"]["charging_state"] == "Disc
 else:
     requests.post(
         "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
-        data="✅ the tesla is charging! (also this works)"
+        data=f"✅ the tesla charging status is {check_charging.json()['response']['charge_state']['charging_state']} (also this works)"
     )
 
 
