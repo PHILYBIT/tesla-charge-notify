@@ -3,7 +3,7 @@ run-name: running charge check
 on: 
   schedule:
     - cron: 0 21 * * *
-      timezone: america/new_york
+      timezone: 'america/new_york'
   workflow_dispatch:
 jobs:
   Explore-GitHub-Actions:
