@@ -43,5 +43,10 @@ if  check_charging.json()["response"]["charge_state"]["charging_state"] == "Disc
         "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
         data="⚠️ the tesla isn't charging!"
     )
+else:
+    requests.post(
+        "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
+        data="✅ the tesla is charging! (also this works)"
+    )
 
 
