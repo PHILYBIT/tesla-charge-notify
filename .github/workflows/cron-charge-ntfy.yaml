@@ -1,6 +1,9 @@
 name: charge-check-time
 run-name: running charge check
 on: 
+  schedule:
+    - cron: 0 21 * * *
+      timezone: america/new_york
   workflow_dispatch:
 jobs:
   Explore-GitHub-Actions:
@@ -20,4 +23,5 @@ jobs:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          VIN: ${{ secrets.REFRESH_TOKEN }}
         run: python main.py
