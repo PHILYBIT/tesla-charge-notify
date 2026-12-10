@@ -1,9 +1,47 @@
 import os
-import json
 import requests
 import subprocess
 
-# Define all the stuff
+# Load environment variables
 CLIENT_ID = os.getenv("CLIENT_ID")
-CLIENT_SECRET = os.getenv("CLIENT_SECRET")
 refresh_token = os.getenv("REFRESH_TOKEN")
+VIN = os.getenv("VIN")
+
+response = requests.post(
+    "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token",
+    data={
+        "grant_type": "refresh_token",
+        "client_id": CLIENT_ID,
+        "refresh_token": refresh_token,
+    },
+    timeout=10
+)
+response.raise_for_status()
+
+# define the new refresh token and access token
+refresh_token = response.json()["refresh_token"]
+access_token = response.json()["access_token"]
+
+# update github with the new refresh token
+subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN", "--body", refresh_token], check=True)
+
+# check if car is charging
+headers = {
+    "Authorization": f"Bearer {access_token}",
+}
+check_charging = requests.get(
+    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/vehicle_data_cached",
+    headers=headers,
+    timeout=10
+)
+
+check_charging.raise_for_status()
+
+# notify if car is not charging via ntfy
+if  check_charging.json()["response"]["charge_state"]["charging_state"] == "Disconnected" or "stopped":
+    requests.post(
+        "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
+        data="⚠️ the tesla isn't charging!"
+    )
+
+
