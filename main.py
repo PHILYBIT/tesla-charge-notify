@@ -35,18 +35,23 @@ check_charging = requests.get(
     timeout=10
 )
 
-check_charging.raise_for_status()
+if check_charging.status_code != 200:
+    print(check_charging.status_code)
+    print(check_charging.text)
+    raise SystemExit("Tesla API request failed")
+
+charging_state = check_charging.json()["response"]["charge_state"]["charging_state"]
 
 # notify if car is not charging via ntfy
-if  check_charging.json()["response"]["charge_state"]["charging_state"] == "Disconnected" or "stopped":
+if  charging_state in ("Disconnected", "Stopped") :
     requests.post(
-        "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
+        "https://ntfy.sh/L47GZOWSf1e8bXdn",
         data="⚠️ the tesla isn't charging!"
     )
 else:
     requests.post(
         "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
-        data=f"✅ the tesla charging status is {check_charging.json()['response']['charge_state']['charging_state']} (also this works)"
+        data=f"✅ the tesla charging status is {charging_state} (also this works)"
     )
 
 
