@@ -23,7 +23,7 @@ refresh_token = response.json()["refresh_token"]
 access_token = response.json()["access_token"]
 
 # update github with the new refresh token
-subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN", "--body"], input=refresh_token, text=True, check=True)
+subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, text=True, check=True)
 
 # check if car is charging
 headers = {
