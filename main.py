@@ -32,6 +32,7 @@ vehicle_data = requests.get(
     timeout=10
 )
 vehicle_data.raise_for_status()
+print(vehicle_data.json())
 
 # wake up the car
 headers = {
