@@ -38,7 +38,7 @@ wake = requests.post(
 if wake.status_code != 200:
     print(wake.status_code)
     print(wake.text)
-    raise SystemExit("Tesla API request failed")
+    raise SystemExit("Tesla wake request failed")
 
 # check if car is charging
 headers = {
@@ -53,7 +53,7 @@ check_charging = requests.get(
 if check_charging.status_code != 200:
     print(check_charging.status_code)
     print(check_charging.text)
-    raise SystemExit("Tesla API request failed")
+    raise SystemExit("Tesla GET request failed")
 
 charging_state = check_charging.json()["response"]["charge_state"]["charging_state"]
 
