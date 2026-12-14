@@ -29,13 +29,13 @@ subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, te
 headers = {
     "Authorization": f"Bearer {access_token}",
 }
-wake_up = requests.post(
+wake = requests.post(
     f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/wake_up",
     headers=headers,
     timeout=10
 )
 
-if check_charging.status_code != 200:
+if wake.status_code != 200:
     print(check_charging.status_code)
     print(check_charging.text)
     raise SystemExit("Tesla API request failed")
