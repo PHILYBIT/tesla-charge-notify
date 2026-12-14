@@ -25,6 +25,14 @@ access_token = response.json()["access_token"]
 # update github with the new refresh token
 subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, text=True, check=True)
 
+# check vehicle data
+vehicle_data = requests.get(
+    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/vehicle_data",
+    headers={"Authorization": f"Bearer {access_token}"},
+    timeout=10
+)
+vehicle_data.raise_for_status()
+
 # wake up the car
 headers = {
     "Authorization": f"Bearer {access_token}",
