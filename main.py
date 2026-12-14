@@ -25,6 +25,14 @@ access_token = response.json()["access_token"]
 # update github with the new refresh token
 subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, text=True, check=True)
 
+mobile_enabled = requests.get(
+    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/mobile_enabled",
+    headers={"Authorization": f"Bearer {access_token}"},
+    timeout=10
+)
+mobile_enabled.raise_for_status()
+print("MOBILE ENABLED:", mobile_enabled.status_code, mobile_enabled.text)
+
 # wake up the car
 headers = {
     "Authorization": f"Bearer {access_token}",
