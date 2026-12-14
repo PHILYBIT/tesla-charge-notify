@@ -50,7 +50,7 @@ if  charging_state in ("Disconnected", "Stopped") :
     )
 else:
     requests.post(
-        "https://https://ntfy.sh/L47GZOWSf1e8bXdn",
+        "https://ntfy.sh/L47GZOWSf1e8bXdn",
         data=f"✅ the tesla charging status is {charging_state} (also this works)"
     )
 
