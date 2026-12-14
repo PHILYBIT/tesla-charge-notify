@@ -36,8 +36,8 @@ wake = requests.post(
 )
 
 if wake.status_code != 200:
-    print(check_charging.status_code)
-    print(check_charging.text)
+    print(wake.status_code)
+    print(wake.text)
     raise SystemExit("Tesla API request failed")
 
 # check if car is charging
