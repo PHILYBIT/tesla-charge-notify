@@ -1,3 +1,4 @@
+
 import os
 import requests
 import subprocess
@@ -21,6 +22,15 @@ response.raise_for_status()
 # define the new refresh token and access token
 refresh_token = response.json()["refresh_token"]
 access_token = response.json()["access_token"]
+
+# inspect granted API scopes
+import base64
+import json
+
+payload = access_token.split(".")[1]
+payload += "=" * (-len(payload) % 4)
+claims = json.loads(base64.urlsafe_b64decode(payload))
+print("GRANTED SCOPES:", claims.get("scp"))
 
 # update github with the new refresh token
 subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, text=True, check=True)
