@@ -25,12 +25,22 @@ access_token = response.json()["access_token"]
 # update github with the new refresh token
 subprocess.run(["gh", "secret", "set", "REFRESH_TOKEN"], input=refresh_token, text=True, check=True)
 
+# wake up the car
+headers = {
+    "Authorization": f"Bearer {access_token}",
+}
+wake_up = requests.post(
+    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/wake_up",
+    headers=headers,
+    timeout=10
+)
+
 # check if car is charging
 headers = {
     "Authorization": f"Bearer {access_token}",
 }
 check_charging = requests.get(
-    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/vehicle_data_cached",
+    f"https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/vehicles/{VIN}/vehicle_data",
     headers=headers,
     timeout=10
 )
@@ -53,5 +63,4 @@ else:
         "https://ntfy.sh/L47GZOWSf1e8bXdn",
         data=f"✅ the tesla charging status is {charging_state} (also this works)"
     )
-
 
