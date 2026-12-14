@@ -35,6 +35,11 @@ wake_up = requests.post(
     timeout=10
 )
 
+if check_charging.status_code != 200:
+    print(check_charging.status_code)
+    print(check_charging.text)
+    raise SystemExit("Tesla API request failed")
+
 # check if car is charging
 headers = {
     "Authorization": f"Bearer {access_token}",
